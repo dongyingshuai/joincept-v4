@@ -24,3 +24,8 @@ next-env.d.ts
 coverage/
 test-results/
 playwright-report/
+
+# Shared preview files restored from assets/*.zip
+**/live-assets/*.webp
+**/live-assets/*.png
+**/live-assets/journal-data/*.json.gz

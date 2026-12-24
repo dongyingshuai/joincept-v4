@@ -9,18 +9,22 @@
 
 ## 在 Mac 上启动
 
-准备 Node.js 24 和 npm。把仓库放在路径较短且可写的目录下。进入仓库根目录，运行以下命令。
+准备 Node.js 24 和 npm。解压素材使用 macOS 自带的 `unzip`。把仓库放在路径较短且可写的目录下。进入仓库根目录，运行以下命令。
 
 ```sh
 node preview.mjs
 ```
 
-首次启动需要联网下载依赖、生成 Prisma 客户端并构建两个版本。看到两条 `preview ready` 消息后，在同一台电脑打开上表中的链接。预览运行时请保持终端打开，按 **Control + C** 退出。
+首次启动会自动解压并核对本地素材，随后联网下载依赖、生成 Prisma 客户端并构建两个版本。看到两条 `preview ready` 消息后，在同一台电脑打开上表中的链接。预览运行时请保持终端打开，按 **Control + C** 退出。
 
 - 仅查看一端时可运行 `node preview.mjs desktop` 或 `node preview.mjs mobile`。
 - 若原预览占用了端口，可运行 `DESKTOP_PORT=3213 MOBILE_PORT=3214 node preview.mjs`，使用终端显示的新地址。
 - 修改 Next.js 源码后可运行 `REBUILD=1 node preview.mjs`。若依赖锁文件已更新，先在对应子目录重新执行 `npm ci`。
 - 如遇 PostgreSQL 套接字路径过长，请缩短仓库所在文件夹的路径。
+
+## 共用素材
+
+[assets](assets/) 保存两端相同的 156 张预览图片与 378 个期刊数据文件。ZIP 文件按图片、摘要和年份分组。素材已经随仓库一起下载。启动器会将缺少的文件解压到各自的 `live-assets/`，按 [清单](assets/manifest.json) 核对 SHA-256，并保留已存在的本地文件。更新这批素材时请同步更新压缩包和清单。
 
 ## 数据与版本
 

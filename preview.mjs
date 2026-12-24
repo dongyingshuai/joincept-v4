@@ -1,3 +1,4 @@
+import { restoreAssets } from './assets/restore.mjs';
 import { spawn, spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync } from 'node:fs';
 import { createServer } from 'node:net';
@@ -28,6 +29,7 @@ for (const t of targets) {
     JOINCEPT_NEXT_DIST: t.dist, JOINCEPT_PREVIEW_PORT: String(t.port), JOINCEPT_PREVIEW_ASSETS: join(cwd, 'live-assets'),
   };
   for (const dir of [env.TMPDIR, env.npm_config_cache]) mkdirSync(dir, {recursive:true, mode:0o700});
+  restoreAssets(cwd, env);
   t.options = { cwd, env, stdio:'inherit' };
   function npm(...args) {
     const result = spawnSync('npm', args, t.options);
