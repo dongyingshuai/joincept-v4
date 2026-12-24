@@ -1,0 +1,61 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": [
+      "dom",
+      "dom.iterable",
+      "esnext"
+    ],
+    "strict": true,
+    "noEmit": true,
+    "esModuleInterop": true,
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "jsx": "react-jsx",
+    "incremental": true,
+    "skipLibCheck": true,
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ],
+    "paths": {
+      "@/*": [
+        "./src/*"
+      ]
+    },
+    "allowJs": true
+  },
+  "include": [
+    "next-env.d.ts",
+    "**/*.ts",
+    "**/*.tsx",
+    ".next/types/**/*.ts",
+    ".next/dev/types/**/*.ts",
+    ".next-profile/types/**/*.ts",
+    ".next-profile/dev/types/**/*.ts",
+    ".next-notifications/types/**/*.ts",
+    ".next-notifications/dev/types/**/*.ts",
+    ".next-social/types/**/*.ts",
+    ".next-social/dev/types/**/*.ts",
+    ".next-group-chat/types/**/*.ts",
+    ".next-group-chat/dev/types/**/*.ts",
+    ".next-profile-activity/types/**/*.ts",
+    ".next-profile-activity/dev/types/**/*.ts",
+    ".next-dm-intro/types/**/*.ts",
+    ".next-dm-intro/dev/types/**/*.ts",
+    ".next-dm-settings/types/**/*.ts",
+    ".next-dm-settings/dev/types/**/*.ts",
+    ".next-group-preferences/types/**/*.ts",
+    ".next-group-preferences/dev/types/**/*.ts",
+    ".next-group-preferences-check/types/**/*.ts",
+    ".next-group-preferences-check/dev/types/**/*.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    ".next/types/* *.ts",
+    ".next/dev/types/* *.ts"
+  ]
+}

@@ -1,0 +1,1034 @@
+{
+  "viewports": [
+    {
+      "layout": "stream",
+      "lang": "zh-Hans",
+      "width": 1440,
+      "height": 900,
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "background": "rgb(255, 255, 255)",
+      "postIds": [
+        "post-field",
+        "post-question",
+        "related",
+        "post-chart",
+        "post-note"
+      ],
+      "authorNames": [
+        "城市观测记",
+        "梁清禾",
+        "周越",
+        "林知遥",
+        "实验室窗边"
+      ],
+      "photo": [
+        [
+          1120,
+          747
+        ],
+        [
+          1200,
+          360
+        ]
+      ],
+      "toolRight": 1310
+    },
+    {
+      "layout": "stream",
+      "lang": "zh-Hans",
+      "width": 1024,
+      "height": 900,
+      "viewport": 1024,
+      "documentWidth": 1024,
+      "background": "rgb(255, 255, 255)",
+      "postIds": [
+        "post-field",
+        "post-question",
+        "related",
+        "post-chart",
+        "post-note"
+      ],
+      "authorNames": [
+        "城市观测记",
+        "梁清禾",
+        "周越",
+        "林知遥",
+        "实验室窗边"
+      ],
+      "photo": [
+        [
+          1120,
+          747
+        ],
+        [
+          1200,
+          360
+        ]
+      ],
+      "toolRight": 996
+    },
+    {
+      "layout": "stream",
+      "lang": "zh-Hans",
+      "width": 768,
+      "height": 1024,
+      "viewport": 768,
+      "documentWidth": 768,
+      "background": "rgb(255, 255, 255)",
+      "postIds": [
+        "post-field",
+        "post-question",
+        "related",
+        "post-chart",
+        "post-note"
+      ],
+      "authorNames": [
+        "城市观测记",
+        "梁清禾",
+        "周越",
+        "林知遥",
+        "实验室窗边"
+      ],
+      "photo": [
+        [
+          1120,
+          747
+        ],
+        [
+          1200,
+          360
+        ]
+      ],
+      "toolRight": 749
+    },
+    {
+      "layout": "stream",
+      "lang": "zh-Hans",
+      "width": 390,
+      "height": 844,
+      "viewport": 390,
+      "documentWidth": 390,
+      "background": "rgb(255, 255, 255)",
+      "postIds": [
+        "post-field",
+        "post-question",
+        "related",
+        "post-chart",
+        "post-note"
+      ],
+      "authorNames": [
+        "城市观测记",
+        "梁清禾",
+        "周越",
+        "林知遥",
+        "实验室窗边"
+      ],
+      "photo": [
+        [
+          1120,
+          747
+        ],
+        [
+          1200,
+          360
+        ]
+      ],
+      "toolRight": 374
+    },
+    {
+      "layout": "stream",
+      "lang": "zh-Hans",
+      "width": 320,
+      "height": 640,
+      "viewport": 320,
+      "documentWidth": 320,
+      "background": "rgb(255, 255, 255)",
+      "postIds": [
+        "post-field",
+        "post-question",
+        "related",
+        "post-chart",
+        "post-note"
+      ],
+      "authorNames": [
+        "城市观测记",
+        "梁清禾",
+        "周越",
+        "林知遥",
+        "实验室窗边"
+      ],
+      "photo": [
+        [
+          1120,
+          747
+        ],
+        [
+          1200,
+          360
+        ]
+      ],
+      "toolRight": 304
+    },
+    {
+      "layout": "stream",
+      "lang": "zh-Hant",
+      "width": 1440,
+      "height": 900,
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "background": "rgb(255, 255, 255)",
+      "postIds": [
+        "post-field",
+        "post-question",
+        "related",
+        "post-chart",
+        "post-note"
+      ],
+      "authorNames": [
+        "城市观测记",
+        "梁清禾",
+        "周越",
+        "林知遥",
+        "实验室窗边"
+      ],
+      "photo": [
+        [
+          1120,
+          747
+        ],
+        [
+          1200,
+          360
+        ]
+      ],
+      "toolRight": 1310
+    },
+    {
+      "layout": "stream",
+      "lang": "zh-Hant",
+      "width": 1024,
+      "height": 900,
+      "viewport": 1024,
+      "documentWidth": 1024,
+      "background": "rgb(255, 255, 255)",
+      "postIds": [
+        "post-field",
+        "post-question",
+        "related",
+        "post-chart",
+        "post-note"
+      ],
+      "authorNames": [
+        "城市观测记",
+        "梁清禾",
+        "周越",
+        "林知遥",
+        "实验室窗边"
+      ],
+      "photo": [
+        [
+          1120,
+          747
+        ],
+        [
+          1200,
+          360
+        ]
+      ],
+      "toolRight": 996
+    },
+    {
+      "layout": "stream",
+      "lang": "zh-Hant",
+      "width": 768,
+      "height": 1024,
+      "viewport": 768,
+      "documentWidth": 768,
+      "background": "rgb(255, 255, 255)",
+      "postIds": [
+        "post-field",
+        "post-question",
+        "related",
+        "post-chart",
+        "post-note"
+      ],
+      "authorNames": [
+        "城市观测记",
+        "梁清禾",
+        "周越",
+        "林知遥",
+        "实验室窗边"
+      ],
+      "photo": [
+        [
+          1120,
+          747
+        ],
+        [
+          1200,
+          360
+        ]
+      ],
+      "toolRight": 749
+    },
+    {
+      "layout": "stream",
+      "lang": "zh-Hant",
+      "width": 390,
+      "height": 844,
+      "viewport": 390,
+      "documentWidth": 390,
+      "background": "rgb(255, 255, 255)",
+      "postIds": [
+        "post-field",
+        "post-question",
+        "related",
+        "post-chart",
+        "post-note"
+      ],
+      "authorNames": [
+        "城市观测记",
+        "梁清禾",
+        "周越",
+        "林知遥",
+        "实验室窗边"
+      ],
+      "photo": [
+        [
+          1120,
+          747
+        ],
+        [
+          1200,
+          360
+        ]
+      ],
+      "toolRight": 374
+    },
+    {
+      "layout": "stream",
+      "lang": "zh-Hant",
+      "width": 320,
+      "height": 640,
+      "viewport": 320,
+      "documentWidth": 320,
+      "background": "rgb(255, 255, 255)",
+      "postIds": [
+        "post-field",
+        "post-question",
+        "related",
+        "post-chart",
+        "post-note"
+      ],
+      "authorNames": [
+        "城市观测记",
+        "梁清禾",
+        "周越",
+        "林知遥",
+        "实验室窗边"
+      ],
+      "photo": [
+        [
+          1120,
+          747
+        ],
+        [
+          1200,
+          360
+        ]
+      ],
+      "toolRight": 304
+    },
+    {
+      "layout": "stream",
+      "lang": "en",
+      "width": 1440,
+      "height": 900,
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "background": "rgb(255, 255, 255)",
+      "postIds": [
+        "post-field",
+        "post-question",
+        "related",
+        "post-chart",
+        "post-note"
+      ],
+      "authorNames": [
+        "城市观测记",
+        "梁清禾",
+        "周越",
+        "林知遥",
+        "实验室窗边"
+      ],
+      "photo": [
+        [
+          1120,
+          747
+        ],
+        [
+          1200,
+          360
+        ]
+      ],
+      "toolRight": 1310
+    },
+    {
+      "layout": "stream",
+      "lang": "en",
+      "width": 1024,
+      "height": 900,
+      "viewport": 1024,
+      "documentWidth": 1024,
+      "background": "rgb(255, 255, 255)",
+      "postIds": [
+        "post-field",
+        "post-question",
+        "related",
+        "post-chart",
+        "post-note"
+      ],
+      "authorNames": [
+        "城市观测记",
+        "梁清禾",
+        "周越",
+        "林知遥",
+        "实验室窗边"
+      ],
+      "photo": [
+        [
+          1120,
+          747
+        ],
+        [
+          1200,
+          360
+        ]
+      ],
+      "toolRight": 996
+    },
+    {
+      "layout": "stream",
+      "lang": "en",
+      "width": 768,
+      "height": 1024,
+      "viewport": 768,
+      "documentWidth": 768,
+      "background": "rgb(255, 255, 255)",
+      "postIds": [
+        "post-field",
+        "post-question",
+        "related",
+        "post-chart",
+        "post-note"
+      ],
+      "authorNames": [
+        "城市观测记",
+        "梁清禾",
+        "周越",
+        "林知遥",
+        "实验室窗边"
+      ],
+      "photo": [
+        [
+          1120,
+          747
+        ],
+        [
+          1200,
+          360
+        ]
+      ],
+      "toolRight": 749
+    },
+    {
+      "layout": "stream",
+      "lang": "en",
+      "width": 390,
+      "height": 844,
+      "viewport": 390,
+      "documentWidth": 390,
+      "background": "rgb(255, 255, 255)",
+      "postIds": [
+        "post-field",
+        "post-question",
+        "related",
+        "post-chart",
+        "post-note"
+      ],
+      "authorNames": [
+        "城市观测记",
+        "梁清禾",
+        "周越",
+        "林知遥",
+        "实验室窗边"
+      ],
+      "photo": [
+        [
+          1120,
+          747
+        ],
+        [
+          1200,
+          360
+        ]
+      ],
+      "toolRight": 374
+    },
+    {
+      "layout": "stream",
+      "lang": "en",
+      "width": 320,
+      "height": 640,
+      "viewport": 320,
+      "documentWidth": 320,
+      "background": "rgb(255, 255, 255)",
+      "postIds": [
+        "post-field",
+        "post-question",
+        "related",
+        "post-chart",
+        "post-note"
+      ],
+      "authorNames": [
+        "城市观测记",
+        "梁清禾",
+        "周越",
+        "林知遥",
+        "实验室窗边"
+      ],
+      "photo": [
+        [
+          1120,
+          747
+        ],
+        [
+          1200,
+          360
+        ]
+      ],
+      "toolRight": 304
+    },
+    {
+      "layout": "board",
+      "lang": "zh-Hans",
+      "width": 1440,
+      "height": 900,
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "background": "rgb(255, 255, 255)",
+      "postIds": [
+        "post-field",
+        "post-question",
+        "related",
+        "post-chart",
+        "post-note"
+      ],
+      "authorNames": [
+        "城市观测记",
+        "梁清禾",
+        "周越",
+        "林知遥",
+        "实验室窗边"
+      ],
+      "photo": [
+        [
+          1120,
+          747
+        ],
+        [
+          1200,
+          360
+        ]
+      ],
+      "toolRight": 1310
+    },
+    {
+      "layout": "board",
+      "lang": "zh-Hans",
+      "width": 1024,
+      "height": 900,
+      "viewport": 1024,
+      "documentWidth": 1024,
+      "background": "rgb(255, 255, 255)",
+      "postIds": [
+        "post-field",
+        "post-question",
+        "related",
+        "post-chart",
+        "post-note"
+      ],
+      "authorNames": [
+        "城市观测记",
+        "梁清禾",
+        "周越",
+        "林知遥",
+        "实验室窗边"
+      ],
+      "photo": [
+        [
+          1120,
+          747
+        ],
+        [
+          1200,
+          360
+        ]
+      ],
+      "toolRight": 996
+    },
+    {
+      "layout": "board",
+      "lang": "zh-Hans",
+      "width": 768,
+      "height": 1024,
+      "viewport": 768,
+      "documentWidth": 768,
+      "background": "rgb(255, 255, 255)",
+      "postIds": [
+        "post-field",
+        "post-question",
+        "related",
+        "post-chart",
+        "post-note"
+      ],
+      "authorNames": [
+        "城市观测记",
+        "梁清禾",
+        "周越",
+        "林知遥",
+        "实验室窗边"
+      ],
+      "photo": [
+        [
+          1120,
+          747
+        ],
+        [
+          1200,
+          360
+        ]
+      ],
+      "toolRight": 749
+    },
+    {
+      "layout": "board",
+      "lang": "zh-Hans",
+      "width": 390,
+      "height": 844,
+      "viewport": 390,
+      "documentWidth": 390,
+      "background": "rgb(255, 255, 255)",
+      "postIds": [
+        "post-field",
+        "post-question",
+        "related",
+        "post-chart",
+        "post-note"
+      ],
+      "authorNames": [
+        "城市观测记",
+        "梁清禾",
+        "周越",
+        "林知遥",
+        "实验室窗边"
+      ],
+      "photo": [
+        [
+          1120,
+          747
+        ],
+        [
+          1200,
+          360
+        ]
+      ],
+      "toolRight": 374
+    },
+    {
+      "layout": "board",
+      "lang": "zh-Hans",
+      "width": 320,
+      "height": 640,
+      "viewport": 320,
+      "documentWidth": 320,
+      "background": "rgb(255, 255, 255)",
+      "postIds": [
+        "post-field",
+        "post-question",
+        "related",
+        "post-chart",
+        "post-note"
+      ],
+      "authorNames": [
+        "城市观测记",
+        "梁清禾",
+        "周越",
+        "林知遥",
+        "实验室窗边"
+      ],
+      "photo": [
+        [
+          1120,
+          747
+        ],
+        [
+          1200,
+          360
+        ]
+      ],
+      "toolRight": 304
+    },
+    {
+      "layout": "board",
+      "lang": "zh-Hant",
+      "width": 1440,
+      "height": 900,
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "background": "rgb(255, 255, 255)",
+      "postIds": [
+        "post-field",
+        "post-question",
+        "related",
+        "post-chart",
+        "post-note"
+      ],
+      "authorNames": [
+        "城市观测记",
+        "梁清禾",
+        "周越",
+        "林知遥",
+        "实验室窗边"
+      ],
+      "photo": [
+        [
+          1120,
+          747
+        ],
+        [
+          1200,
+          360
+        ]
+      ],
+      "toolRight": 1310
+    },
+    {
+      "layout": "board",
+      "lang": "zh-Hant",
+      "width": 1024,
+      "height": 900,
+      "viewport": 1024,
+      "documentWidth": 1024,
+      "background": "rgb(255, 255, 255)",
+      "postIds": [
+        "post-field",
+        "post-question",
+        "related",
+        "post-chart",
+        "post-note"
+      ],
+      "authorNames": [
+        "城市观测记",
+        "梁清禾",
+        "周越",
+        "林知遥",
+        "实验室窗边"
+      ],
+      "photo": [
+        [
+          1120,
+          747
+        ],
+        [
+          1200,
+          360
+        ]
+      ],
+      "toolRight": 996
+    },
+    {
+      "layout": "board",
+      "lang": "zh-Hant",
+      "width": 768,
+      "height": 1024,
+      "viewport": 768,
+      "documentWidth": 768,
+      "background": "rgb(255, 255, 255)",
+      "postIds": [
+        "post-field",
+        "post-question",
+        "related",
+        "post-chart",
+        "post-note"
+      ],
+      "authorNames": [
+        "城市观测记",
+        "梁清禾",
+        "周越",
+        "林知遥",
+        "实验室窗边"
+      ],
+      "photo": [
+        [
+          1120,
+          747
+        ],
+        [
+          1200,
+          360
+        ]
+      ],
+      "toolRight": 749
+    },
+    {
+      "layout": "board",
+      "lang": "zh-Hant",
+      "width": 390,
+      "height": 844,
+      "viewport": 390,
+      "documentWidth": 390,
+      "background": "rgb(255, 255, 255)",
+      "postIds": [
+        "post-field",
+        "post-question",
+        "related",
+        "post-chart",
+        "post-note"
+      ],
+      "authorNames": [
+        "城市观测记",
+        "梁清禾",
+        "周越",
+        "林知遥",
+        "实验室窗边"
+      ],
+      "photo": [
+        [
+          1120,
+          747
+        ],
+        [
+          1200,
+          360
+        ]
+      ],
+      "toolRight": 374
+    },
+    {
+      "layout": "board",
+      "lang": "zh-Hant",
+      "width": 320,
+      "height": 640,
+      "viewport": 320,
+      "documentWidth": 320,
+      "background": "rgb(255, 255, 255)",
+      "postIds": [
+        "post-field",
+        "post-question",
+        "related",
+        "post-chart",
+        "post-note"
+      ],
+      "authorNames": [
+        "城市观测记",
+        "梁清禾",
+        "周越",
+        "林知遥",
+        "实验室窗边"
+      ],
+      "photo": [
+        [
+          1120,
+          747
+        ],
+        [
+          1200,
+          360
+        ]
+      ],
+      "toolRight": 304
+    },
+    {
+      "layout": "board",
+      "lang": "en",
+      "width": 1440,
+      "height": 900,
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "background": "rgb(255, 255, 255)",
+      "postIds": [
+        "post-field",
+        "post-question",
+        "related",
+        "post-chart",
+        "post-note"
+      ],
+      "authorNames": [
+        "城市观测记",
+        "梁清禾",
+        "周越",
+        "林知遥",
+        "实验室窗边"
+      ],
+      "photo": [
+        [
+          1120,
+          747
+        ],
+        [
+          1200,
+          360
+        ]
+      ],
+      "toolRight": 1310
+    },
+    {
+      "layout": "board",
+      "lang": "en",
+      "width": 1024,
+      "height": 900,
+      "viewport": 1024,
+      "documentWidth": 1024,
+      "background": "rgb(255, 255, 255)",
+      "postIds": [
+        "post-field",
+        "post-question",
+        "related",
+        "post-chart",
+        "post-note"
+      ],
+      "authorNames": [
+        "城市观测记",
+        "梁清禾",
+        "周越",
+        "林知遥",
+        "实验室窗边"
+      ],
+      "photo": [
+        [
+          1120,
+          747
+        ],
+        [
+          1200,
+          360
+        ]
+      ],
+      "toolRight": 996
+    },
+    {
+      "layout": "board",
+      "lang": "en",
+      "width": 768,
+      "height": 1024,
+      "viewport": 768,
+      "documentWidth": 768,
+      "background": "rgb(255, 255, 255)",
+      "postIds": [
+        "post-field",
+        "post-question",
+        "related",
+        "post-chart",
+        "post-note"
+      ],
+      "authorNames": [
+        "城市观测记",
+        "梁清禾",
+        "周越",
+        "林知遥",
+        "实验室窗边"
+      ],
+      "photo": [
+        [
+          1120,
+          747
+        ],
+        [
+          1200,
+          360
+        ]
+      ],
+      "toolRight": 749
+    },
+    {
+      "layout": "board",
+      "lang": "en",
+      "width": 390,
+      "height": 844,
+      "viewport": 390,
+      "documentWidth": 390,
+      "background": "rgb(255, 255, 255)",
+      "postIds": [
+        "post-field",
+        "post-question",
+        "related",
+        "post-chart",
+        "post-note"
+      ],
+      "authorNames": [
+        "城市观测记",
+        "梁清禾",
+        "周越",
+        "林知遥",
+        "实验室窗边"
+      ],
+      "photo": [
+        [
+          1120,
+          747
+        ],
+        [
+          1200,
+          360
+        ]
+      ],
+      "toolRight": 374
+    },
+    {
+      "layout": "board",
+      "lang": "en",
+      "width": 320,
+      "height": 640,
+      "viewport": 320,
+      "documentWidth": 320,
+      "background": "rgb(255, 255, 255)",
+      "postIds": [
+        "post-field",
+        "post-question",
+        "related",
+        "post-chart",
+        "post-note"
+      ],
+      "authorNames": [
+        "城市观测记",
+        "梁清禾",
+        "周越",
+        "林知遥",
+        "实验室窗边"
+      ],
+      "photo": [
+        [
+          1120,
+          747
+        ],
+        [
+          1200,
+          360
+        ]
+      ],
+      "toolRight": 304
+    }
+  ],
+  "interactions": [
+    "reply body and author absent from both feeds in all 30 cases",
+    "post titles navigate to a dedicated page; reply links jump to its discussion; back preserves feed selection",
+    "open field photo, Escape restores focus",
+    "translate all three interfaces",
+    "like stays scoped to current identity, even after translation",
+    "composer displays active identity",
+    "DOI filter survives reload and layout selection",
+    "comparison opens and all images decode"
+  ]
+}

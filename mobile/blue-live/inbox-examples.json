@@ -1,0 +1,62 @@
+{
+  "community": [
+    {
+      "person": "question",
+      "post": "field",
+      "action": "comment",
+      "text": [
+        "样方每周都从同一个角度拍吗？",
+        "樣方每週都從同一個角度拍嗎？",
+        "Do you photograph each quadrat from the same angle every week?"
+      ],
+      "id": "feec09e7-6996-4d33-9af7-dfa75bf0ee4b"
+    },
+    {
+      "person": "field",
+      "post": "field-log",
+      "action": "reply",
+      "quote": [
+        "回到样地后，怎么找到上次拍照的位置？",
+        "回到樣地後，怎麼找到上次拍照的位置？",
+        "How do you find the same camera position on your next visit?"
+      ],
+      "text": [
+        "我们在西北角留了标记，每次都从那里朝南拍。",
+        "我們在西北角留了標記，每次都從那裡朝南拍。",
+        "We marked the northwest corner and photograph facing south from there each time."
+      ],
+      "id": "a172af99-23ba-49ca-a25a-7cac4ce4f24f",
+      "parentId": "dc0f784a-4a87-4811-bc67-16ccd47a06b6"
+    }
+  ],
+  "academic": [
+    {
+      "person": "paper",
+      "post": "chart",
+      "action": "comment",
+      "text": [
+        "两年的曲线可以用同一组刻度吗？这样峰值更容易比较。",
+        "兩年的曲線可以用同一組刻度嗎？這樣峰值更容易比較。",
+        "Could both years use the same scale? That would make the peaks easier to compare."
+      ],
+      "id": "ac25ea12-3d41-46e4-9a93-6e6089a37071"
+    },
+    {
+      "person": "question",
+      "post": "calibration",
+      "action": "reply",
+      "quote": [
+        "温度计换到室外后，等待时间怎么记？",
+        "溫度計換到室外後，等待時間怎麼記？",
+        "How do you record the wait after moving the thermometer outdoors?"
+      ],
+      "text": [
+        "我记下移到室外和读数稳定的两个时刻，再算时间差。",
+        "我記下移到室外和讀數穩定的兩個時刻，再算時間差。",
+        "I record when the instrument goes outside and when the reading settles, then take the difference."
+      ],
+      "id": "c75eee77-7a99-4d20-8b39-98912630368b",
+      "parentId": "0fe35486-8ae8-474b-a906-f8e4a9b5b1c2"
+    }
+  ]
+}

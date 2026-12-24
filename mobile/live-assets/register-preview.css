@@ -1,0 +1,65 @@
+.register-top { border-bottom: 1px solid var(--line); }
+.register-top > div {
+  width: min(calc(100% - 40px), 1180px);
+  min-height: 66px;
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.register-main {
+  width: min(calc(100% - 40px), 410px);
+  padding: clamp(30px, 10vh, 100px) 0 36px;
+}
+.register-demo { color: var(--muted); font-size: 12px; }
+.register-main h1 { margin-top: 7px; font-size: clamp(26px, 4vw, 33px); font-weight: 680; letter-spacing: -.025em; }
+.register-lead { margin: 7px 0 21px; color: var(--muted); font-size: 14px; }
+.register-methods { display: flex; gap: 24px; margin-bottom: 19px; border-bottom: 1px solid var(--line); }
+.register-methods button { min-height: 44px; border-bottom: 2px solid transparent; color: var(--muted); font-size: 14px; }
+.register-methods button[aria-pressed="true"] { border-bottom-color: var(--accent); color: var(--accent); font-weight: 650; }
+.register-main label { display: inline-block; font-size: 14px; font-weight: 600; }
+.register-field-label { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: -8px; }
+.register-text { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); font-size: 13px; }
+.register-text:hover { text-decoration: underline; text-underline-offset: 3px; }
+.register-contact { display: flex; align-items: center; border: 1px solid var(--card-border); border-radius: 9px; }
+.register-contact:focus-within { border-color: var(--accent); outline: 1px solid var(--accent); }
+.register-contact select { width: 72px; min-height: 44px; padding-inline: 9px; border: 0; border-inline-end: 1px solid var(--line); background: white; }
+.register-contact input { flex: 1; min-width: 0; padding-inline: 12px; border: 0; border-radius: inherit; background: transparent; outline: none; }
+.register-contact input, #register-code { min-height: 46px; font-size: 16px; }
+#register-code { display: block; width: 100%; margin-top: 9px; padding-inline: 12px; border: 1px solid var(--card-border); border-radius: 9px; }
+.register-help, .register-error, .register-privacy { margin-block: 8px 0; color: var(--muted); font-size: 13px; line-height: 1.55; }
+.register-error { color: #a12628; }
+.register-main .register-primary { width: 100%; min-height: 44px; margin-top: 16px; }
+.register-privacy { margin-top: 14px; font-size: 12px; }
+.register-secondary { margin-top: 5px; }
+.register-next { margin-top: 20px; padding-block: 15px; border-block: 1px solid var(--line); }
+.register-next h2 { font-size: 17px; }
+.register-next p { margin-top: 7px; color: var(--body-copy); font-size: 14px; line-height: 1.65; }
+.register-resume { margin: 0 0 10px; }
+.register-progress { margin-top: 13px; color: var(--muted); font-size: 12px; }
+.register-profile-form input {
+  display: block;
+  width: 100%;
+  min-height: 46px;
+  padding-inline: 12px;
+  border: 1px solid var(--card-border);
+  border-radius: 9px;
+  font-size: 16px;
+}
+.register-affiliation { display: grid; gap: 7px; margin-top: 13px; }
+.register-affiliation input + label { margin-top: 5px; }
+.register-identities { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.register-identities button {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 6px;
+  padding: 12px;
+  border: 1px solid var(--card-border);
+  border-radius: 9px;
+  text-align: start;
+}
+.register-identities button:hover { border-color: var(--accent); }
+.register-identities strong { overflow-wrap: anywhere; }
+.register-identities small { color: var(--muted); font-size: 12px; }
+.register-enter-action { margin-top: 4px; color: var(--accent); font-size: 13px; font-weight: 600; }

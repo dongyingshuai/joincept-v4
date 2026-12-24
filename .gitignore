@@ -1,0 +1,26 @@
+# Local state and credentials
+.local/
+.env
+.env.*
+!.env.example
+.DS_Store
+*.log
+*.tsbuildinfo
+*.pem
+*.key
+*.bak
+*.dump
+*.sql.gz
+**/blue-live/database/
+database/
+*.sqlite*
+*.pid
+
+# Packages, generators and test output
+node_modules/
+.next*/
+next-env.d.ts
+**/src/generated/
+coverage/
+test-results/
+playwright-report/

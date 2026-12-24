@@ -1,0 +1,806 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Account {
+  id                String                   @id
+  name              String
+  email             String                   @unique
+  emailVerified     Boolean                  @default(false)
+  image             String?
+  createdAt         DateTime                 @default(now())
+  updatedAt         DateTime                 @updatedAt
+  sessions          Session[]
+  credentials       AuthCredential[]
+  identities        Identity[]
+  staffGrants       StaffGrant[]
+  staffAudits       AuditLog[]
+  securityMessages  AccountSecurityMessage[]
+  moderationActions ModerationAction[]
+  actionThrottles   ActionThrottle[]
+}
+
+model Session {
+  id               String       @id
+  expiresAt        DateTime
+  token            String       @unique
+  createdAt        DateTime     @default(now())
+  updatedAt        DateTime     @updatedAt
+  ipAddress        String?
+  userAgent        String?
+  userId           String
+  activeKind       IdentityKind @default(COMMUNITY)
+  identityRevision Int          @default(0)
+  user             Account      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model AuthCredential {
+  id                    String    @id
+  accountId             String
+  providerId            String
+  userId                String
+  user                  Account   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  @@unique([providerId, accountId])
+  @@index([userId])
+}
+
+model Verification {
+  id         String   @id
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([identifier])
+}
+
+enum IdentityKind {
+  ACADEMIC
+  COMMUNITY
+}
+
+model Identity {
+  paperCommentLikes PaperCommentLike[]
+  postCommentLikes PostCommentLike[]
+  id               String                   @id @default(dbgenerated("(gen_random_uuid())::text"))
+  accountId        String
+  account          Account                  @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  kind             IdentityKind
+  createdAt        DateTime                 @default(now())
+  academicProfile  AcademicProfile?
+  communityProfile CommunityProfile?
+  posts            Post[]
+  postComments     PostComment[]
+  followListsPrivate Boolean                 @default(false)
+  following        Follow[]                 @relation("FollowFrom")
+  followers        Follow[]                 @relation("FollowTo")
+  reactions        Reaction[]
+  bookmarks        Bookmark[]
+  paperBookmarks   PaperBookmark[]
+  discoveryVisits  DiscoveryVisit[]
+  contentViews ContentView[]
+  personalizedDiscovery Boolean @default(true)
+  notifyMessages Boolean @default(true)
+  notifyComments Boolean @default(true)
+  notifyLikes Boolean @default(true)
+  directMessagePolicy DirectMessagePolicy @default(ANYONE)
+  notifications    Notification[]
+  paperClaims      PaperClaim[]
+  verifications    IdentityVerification[]
+  paperComments    PaperComment[]
+  paperPreferences NotificationPreference[]
+  groupsCreated    Group[]
+  memberships      GroupMembership[]
+  groupInvitations GroupInvitation[]
+  groupPosts       GroupPost[]
+  groupComments    GroupPostComment[]
+  groupChatMessages GroupChatMessage[]
+  sentMessages     DirectMessage[]          @relation("DirectSender")
+  receivedMessages DirectMessage[]          @relation("DirectRecipient")
+  directSettings DirectConversationSetting[] @relation("DirectSettingsOwner")
+  contactSettings DirectConversationSetting[] @relation("DirectSettingsContact")
+
+  reportsMade     Report[] @relation("ReportFrom")
+  reportsReceived Report[] @relation("ReportOwner")
+  appeals         Appeal[]
+
+  avatar MediaAsset? @relation("ProfileAvatar")
+  previewCover Bytes?
+  publicNumber String @unique @default(dbgenerated("('J'::text || upper(substr(replace((gen_random_uuid())::text, '-'::text, ''::text), 15, 13)))"))
+  paperLikes PaperLike[]
+
+  @@unique([accountId, kind])
+}
+
+model AcademicProfile {
+  identityId  String   @id
+  identity    Identity @relation(fields: [identityId], references: [id], onDelete: Cascade)
+  name        String?
+  bio         String   @default("")
+  institution String   @default("")
+  position    String   @default("")
+  field       String   @default("")
+  orcid       String?
+}
+
+model CommunityProfile {
+  identityId String   @id
+  identity   Identity @relation(fields: [identityId], references: [id], onDelete: Cascade)
+  nickname   String?
+  bio        String   @default("")
+}
+
+enum ContentState {
+  VISIBLE
+  WITHDRAWN
+  RESTRICTED
+}
+
+enum PostKind {
+  NOTE
+  METHOD
+  READING
+  QUESTION
+  PAPER
+}
+
+model Post {
+  id         String        @id @default(uuid())
+  authorId   String
+  author     Identity      @relation(fields: [authorId], references: [id])
+  title      String
+  body       String
+  topic      String
+  kind       PostKind
+  state      ContentState  @default(VISIBLE)
+  createdAt  DateTime      @default(now())
+  updatedAt  DateTime      @updatedAt
+  resolvedAt DateTime?
+  comments   PostComment[]
+  reactions  Reaction[]
+  likeNotifications Notification[]
+  bookmarks  Bookmark[]
+  image      MediaAsset?
+  attachments PostAttachment[]
+  paperLocation String @default("")
+  paperId    String?
+  paper      Paper?        @relation(fields: [paperId], references: [id])
+
+  @@index([state, createdAt, id])
+  @@index([authorId, state, createdAt])
+  @@index([topic, state, createdAt])
+}
+
+model PostComment {
+  likes PostCommentLike[]
+  ipRegion   String?
+  image      MediaAsset?
+  id        String        @id @default(uuid())
+  postId    String
+  post      Post          @relation(fields: [postId], references: [id])
+  authorId  String
+  author    Identity      @relation(fields: [authorId], references: [id])
+  parentId  String?
+  parent    PostComment?  @relation("PostThread", fields: [parentId, postId], references: [id, postId], onDelete: NoAction, onUpdate: NoAction)
+  replies   PostComment[] @relation("PostThread")
+  notifications Notification[]
+  body      String
+  state     ContentState  @default(VISIBLE)
+  createdAt DateTime      @default(now())
+
+  @@unique([id, postId])
+  @@index([postId, createdAt])
+}
+
+model Follow {
+  id          String   @id @default(uuid())
+  followerId  String
+  followingId String
+  follower    Identity @relation("FollowFrom", fields: [followerId], references: [id])
+  following   Identity @relation("FollowTo", fields: [followingId], references: [id])
+  createdAt   DateTime @default(now())
+
+  @@unique([followerId, followingId])
+  @@index([followingId, createdAt])
+}
+
+model Reaction {
+  actorId   String
+  postId    String
+  actor     Identity @relation(fields: [actorId], references: [id])
+  post      Post     @relation(fields: [postId], references: [id])
+  createdAt DateTime @default(now())
+
+  @@id([actorId, postId])
+  @@index([postId])
+}
+
+model Bookmark {
+  actorId   String
+  postId    String
+  actor     Identity @relation(fields: [actorId], references: [id])
+  post      Post     @relation(fields: [postId], references: [id])
+  createdAt DateTime @default(now())
+
+  @@id([actorId, postId])
+  @@index([actorId, createdAt])
+}
+
+enum DiscoveryVisitKind {
+  POST_OPEN
+  POST_READ
+  PAPER_OPEN
+  PAPER_READ
+  PAPER_DISCUSSION
+}
+
+model DiscoveryVisit {
+  identityId String
+  identity   Identity           @relation(fields: [identityId], references: [id], onDelete: Cascade)
+  targetId   String
+  kind       DiscoveryVisitKind
+  lastAt     DateTime           @default(now())
+  count      Int                @default(1)
+
+  @@id([identityId, targetId, kind])
+  @@index([identityId, lastAt])
+}
+
+enum ContentViewKind {
+  POST
+  PAPER
+}
+
+model ContentView {
+  identityId String
+  identity   Identity @relation(fields: [identityId], references: [id], onDelete: Cascade)
+  targetId   String
+  kind       ContentViewKind
+  lastAt     DateTime @default(now())
+
+  @@id([identityId, kind, targetId])
+  @@index([identityId, kind, lastAt])
+}
+
+model PaperBookmark {
+  identityId String
+  paperId    String
+  identity   Identity @relation(fields: [identityId], references: [id], onDelete: Cascade)
+  paper      Paper    @relation(fields: [paperId], references: [id], onDelete: Cascade)
+  createdAt  DateTime @default(now())
+
+  @@id([identityId, paperId])
+  @@index([identityId, createdAt, paperId])
+}
+
+model PaperLike {
+  identityId String
+  identity   Identity @relation(fields: [identityId], references: [id], onDelete: Cascade)
+  paperId    String
+  paper      Paper @relation(fields: [paperId], references: [id], onDelete: Cascade)
+  createdAt  DateTime @default(now())
+
+  @@id([identityId, paperId])
+  @@index([identityId, createdAt, paperId])
+  @@index([paperId])
+}
+
+model PostAttachment {
+  id       String @id @default(uuid())
+  postId   String
+  post     Post   @relation(fields: [postId], references: [id], onDelete: Cascade)
+  position Int
+  bytes    Bytes
+
+  @@unique([postId, position])
+}
+
+model MediaAsset {
+  postCommentId  String? @unique
+  postComment    PostComment? @relation(fields: [postCommentId], references: [id], onDelete: Cascade)
+  paperCommentId String? @unique
+  paperComment   PaperComment? @relation(fields: [paperCommentId], references: [id], onDelete: Cascade)
+  id        String    @id @default(uuid())
+  postId    String?   @unique
+  post      Post?     @relation(fields: [postId], references: [id], onDelete: Cascade)
+  profileId String?   @unique
+  profile   Identity? @relation("ProfileAvatar", fields: [profileId], references: [id], onDelete: Cascade)
+  bytes     Bytes
+}
+
+enum NotificationKind {
+  POST_REPLY
+  FOLLOW
+  PAPER_COMMENT
+  PAPER_REPLY
+  GROUP
+  MODERATION
+  DIRECT_MESSAGE
+  POST_LIKE
+}
+
+model Notification {
+  id          String           @id @default(uuid())
+  eventId     String
+  recipientId String
+  recipient   Identity         @relation(fields: [recipientId], references: [id])
+  kind        NotificationKind
+  targetPath  String
+  createdAt   DateTime         @default(now())
+  paperId     String?
+  paper       Paper?           @relation(fields: [paperId], references: [id])
+  paperCommentId String?
+  paperComment   PaperComment? @relation(fields: [paperCommentId], references: [id], onDelete: SetNull)
+  postCommentId  String?
+  postComment    PostComment? @relation(fields: [postCommentId], references: [id], onDelete: SetNull)
+  groupId     String?
+  group       Group?           @relation(fields: [groupId], references: [id])
+  groupPostCommentId String?
+  groupPostComment   GroupPostComment? @relation(fields: [groupPostCommentId], references: [id], onDelete: SetNull)
+  directMessageId String?
+  directMessage   DirectMessage? @relation(fields: [directMessageId], references: [id], onDelete: SetNull)
+  likedPostId String?
+  likedPost Post? @relation(fields: [likedPostId], references: [id], onDelete: Cascade)
+  summarized  Boolean          @default(false)
+  deliveredAt DateTime?
+  readAt      DateTime?
+  skippedAt   DateTime?
+
+  @@unique([eventId, recipientId, kind])
+  @@index([recipientId, deliveredAt, readAt])
+  @@index([deliveredAt, skippedAt, createdAt])
+  @@index([directMessageId])
+  @@index([paperCommentId])
+  @@index([postCommentId])
+  @@index([groupPostCommentId])
+}
+
+model Paper {
+  id            String                   @id @default(uuid())
+  doi           String?                  @unique
+  source        String
+  sourceId      String
+  title         String
+  journal       String?
+  publishedOn   String?
+  acquiredAt    DateTime                 @default(now())
+  authors       PaperAuthor[]
+  posts         Post[]
+  claims        PaperClaim[]
+  comments      PaperComment[]
+  preferences   NotificationPreference[]
+  notifications Notification[]
+  bookmarks     PaperBookmark[]
+  likes         PaperLike[]
+
+  @@unique([source, sourceId])
+  @@index([title])
+}
+
+model PaperAuthor {
+  id          String       @id @default(uuid())
+  paperId     String
+  paper       Paper        @relation(fields: [paperId], references: [id])
+  position    Int
+  name        String
+  affiliation String?
+  claims      PaperClaim[]
+
+  @@unique([paperId, position])
+  @@unique([id, paperId])
+  @@index([name])
+}
+
+enum ReviewState {
+  PENDING
+  APPROVED
+  REJECTED
+  REVOKED
+}
+
+enum VerificationScope {
+  ACADEMIC_IDENTITY
+  INSTITUTION
+}
+
+enum StaffPermission {
+  VERIFY
+  MODERATE
+  PRIVATE_REVIEW
+  SECURITY
+}
+
+model StaffGrant {
+  accountId  String
+  account    Account         @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  permission StaffPermission
+
+  @@id([accountId, permission])
+}
+
+model AuditLog {
+  id         String   @id @default(uuid())
+  operatorId String?
+  operator   Account? @relation(fields: [operatorId], references: [id])
+  action     String
+  targetId   String
+  reason     String
+  createdAt  DateTime @default(now())
+
+  @@index([targetId, createdAt])
+}
+
+model PaperClaim {
+  id            String      @id @default(uuid())
+  paperId       String
+  paper         Paper       @relation(fields: [paperId], references: [id])
+  paperAuthorId String
+  paperAuthor   PaperAuthor @relation(fields: [paperAuthorId, paperId], references: [id, paperId], onDelete: NoAction, onUpdate: NoAction)
+  identityId    String
+  identity      Identity    @relation(fields: [identityId], references: [id])
+  applicantName String
+  evidence      String
+  status        ReviewState @default(PENDING)
+  reviewedAt    DateTime?
+  updatedAt     DateTime    @updatedAt
+  createdAt     DateTime    @default(now())
+
+  @@unique([paperId, identityId])
+  @@index([paperId, status])
+  @@index([identityId, status])
+  @@index([status, createdAt])
+}
+
+model IdentityVerification {
+  id         String            @id @default(uuid())
+  identityId String
+  identity   Identity          @relation(fields: [identityId], references: [id])
+  scope      VerificationScope
+  statement  String
+  evidence   String
+  status     ReviewState       @default(PENDING)
+  reviewedAt DateTime?
+  updatedAt  DateTime          @updatedAt
+  createdAt  DateTime          @default(now())
+
+  @@unique([identityId, scope])
+  @@index([status, createdAt])
+}
+
+enum DiscussionCategory {
+  QUESTION
+  METHOD
+  REPRODUCTION
+  CHECKABLE
+  UNCONFIRMED
+}
+
+model PaperComment {
+  likes PaperCommentLike[]
+  ipRegion   String?
+  image      MediaAsset?
+  id         String             @id @default(uuid())
+  paperId    String
+  paper      Paper              @relation(fields: [paperId], references: [id])
+  authorId   String
+  author     Identity           @relation(fields: [authorId], references: [id])
+  parentId   String?
+  parent     PaperComment?      @relation("PaperThread", fields: [parentId, paperId], references: [id, paperId], onDelete: NoAction, onUpdate: NoAction)
+  replies    PaperComment[]     @relation("PaperThread")
+  notifications Notification[]
+  requestKey String
+  body       String
+  figure     String?
+  category   DiscussionCategory
+  state      ContentState       @default(VISIBLE)
+  createdAt  DateTime           @default(now())
+
+  @@unique([id, paperId])
+  @@unique([authorId, requestKey])
+  @@index([paperId, state, createdAt])
+}
+
+enum DeliveryMode {
+  IMMEDIATE
+  MUTE
+  SUMMARY
+}
+
+model NotificationPreference {
+  paperId    String
+  paper      Paper        @relation(fields: [paperId], references: [id])
+  identityId String
+  identity   Identity     @relation(fields: [identityId], references: [id])
+  mode       DeliveryMode @default(IMMEDIATE)
+
+  @@id([paperId, identityId])
+}
+
+enum GroupVisibility {
+  PUBLIC
+  APPLY
+  PRIVATE
+}
+
+enum MemberRole {
+  OWNER
+  ADMIN
+  MEMBER
+}
+
+enum MemberState {
+  PENDING
+  ACTIVE
+  LEFT
+}
+
+model Group {
+  id            String            @id @default(uuid())
+  creatorId     String
+  creator       Identity          @relation(fields: [creatorId], references: [id])
+  name          String
+  description   String
+  topic         String
+  visibility    GroupVisibility
+  announcement  String            @default("")
+  state         ContentState      @default(VISIBLE)
+  createdAt     DateTime          @default(now())
+  memberships   GroupMembership[]
+  invitations   GroupInvitation[]
+  posts         GroupPost[]
+  chatMessages  GroupChatMessage[]
+  notifications Notification[]
+
+  @@index([state, visibility, createdAt])
+}
+
+model GroupChatMessage {
+  id         String   @id @default(uuid())
+  groupId    String
+  group      Group    @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  senderId   String
+  sender     Identity @relation(fields: [senderId], references: [id], onDelete: Cascade)
+  body       String
+  requestKey String
+  createdAt  DateTime @default(now())
+
+  @@unique([groupId, senderId, requestKey])
+  @@index([groupId, createdAt, id])
+}
+
+model GroupMembership {
+  groupId    String
+  group      Group       @relation(fields: [groupId], references: [id])
+  identityId String
+  identity   Identity    @relation(fields: [identityId], references: [id])
+  role       MemberRole  @default(MEMBER)
+  status     MemberState
+  createdAt  DateTime    @default(now())
+
+  chatNickname String      @default("")
+  chatRemark   String      @default("")
+  chatPinned   Boolean     @default(false)
+  chatMuted    Boolean     @default(false)
+  chatClearedAt DateTime?
+
+  @@id([groupId, identityId])
+  @@index([identityId, status])
+}
+
+model GroupInvitation {
+  groupId     String
+  group       Group     @relation(fields: [groupId], references: [id])
+  recipientId String
+  recipient   Identity  @relation(fields: [recipientId], references: [id])
+  expiresAt   DateTime
+  consumedAt  DateTime?
+
+  @@id([groupId, recipientId])
+  @@index([recipientId, expiresAt])
+}
+
+model GroupPost {
+  id        String             @id @default(uuid())
+  groupId   String
+  group     Group              @relation(fields: [groupId], references: [id])
+  authorId  String
+  author    Identity           @relation(fields: [authorId], references: [id])
+  title     String
+  body      String
+  state     ContentState       @default(VISIBLE)
+  createdAt DateTime           @default(now())
+  comments  GroupPostComment[]
+
+  @@index([groupId, state, createdAt])
+}
+
+model GroupPostComment {
+  id        String             @id @default(uuid())
+  postId    String
+  post      GroupPost          @relation(fields: [postId], references: [id])
+  authorId  String
+  author    Identity           @relation(fields: [authorId], references: [id])
+  parentId  String?
+  parent    GroupPostComment?  @relation("GroupThread", fields: [parentId, postId], references: [id, postId], onDelete: NoAction, onUpdate: NoAction)
+  replies   GroupPostComment[] @relation("GroupThread")
+  notifications Notification[]
+  body      String
+  state     ContentState       @default(VISIBLE)
+  createdAt DateTime           @default(now())
+
+  @@unique([id, postId])
+  @@index([postId, createdAt])
+}
+
+enum DirectMessagePolicy {
+  ANYONE
+  FOLLOWERS
+  MUTUAL
+}
+
+model DirectConversationSetting {
+  ownerId   String
+  owner     Identity @relation("DirectSettingsOwner", fields: [ownerId], references: [id], onDelete: Cascade)
+  contactId String
+  contact   Identity @relation("DirectSettingsContact", fields: [contactId], references: [id], onDelete: Cascade)
+  pinned    Boolean  @default(false)
+  muted     Boolean  @default(false)
+  blocked   Boolean  @default(false)
+
+  @@id([ownerId, contactId])
+  @@index([contactId])
+}
+
+model DirectMessage {
+  id          String       @id @default(uuid())
+  senderId    String
+  sender      Identity     @relation("DirectSender", fields: [senderId], references: [id])
+  recipientId String
+  recipient   Identity     @relation("DirectRecipient", fields: [recipientId], references: [id])
+  body        String
+  state       ContentState @default(VISIBLE)
+  createdAt   DateTime     @default(now())
+  requestKey  String?
+  clearedForSender Boolean @default(false)
+  clearedForRecipient Boolean @default(false)
+  notifications Notification[]
+
+  @@unique([senderId, requestKey])
+  @@index([senderId, recipientId, createdAt])
+  @@index([recipientId, createdAt])
+}
+
+model AccountSecurityMessage {
+  id        String   @id @default(dbgenerated("(gen_random_uuid())::text"))
+  accountId String
+  account   Account  @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  kind      String
+  createdAt DateTime @default(now())
+
+  @@index([accountId, createdAt])
+}
+
+enum ReportTarget {
+  POST
+  POST_COMMENT
+  PAPER_COMMENT
+  GROUP
+  GROUP_POST
+  GROUP_COMMENT
+  DIRECT_MESSAGE
+}
+
+enum CaseOutcome {
+  DISMISS
+  RESTRICT
+}
+
+enum AppealState {
+  PENDING
+  UPHELD
+  REVERSED
+}
+
+model Report {
+  id            String            @id @default(uuid())
+  reporterId    String
+  reporter      Identity          @relation("ReportFrom", fields: [reporterId], references: [id])
+  targetOwnerId String
+  targetOwner   Identity          @relation("ReportOwner", fields: [targetOwnerId], references: [id])
+  targetType    ReportTarget
+  targetId      String
+  reason        String
+  sensitive     Boolean
+  createdAt     DateTime          @default(now())
+  action        ModerationAction?
+
+  @@unique([reporterId, targetType, targetId])
+  @@index([targetType, targetId])
+  @@index([sensitive, createdAt])
+}
+
+model ModerationAction {
+  id          String      @id @default(uuid())
+  reportId    String      @unique
+  report      Report      @relation(fields: [reportId], references: [id])
+  moderatorId String
+  moderator   Account     @relation(fields: [moderatorId], references: [id])
+  outcome     CaseOutcome
+  reason      String
+  createdAt   DateTime    @default(now())
+  appeal      Appeal?
+}
+
+model Appeal {
+  id          String           @id @default(uuid())
+  actionId    String           @unique
+  action      ModerationAction @relation(fields: [actionId], references: [id])
+  appellantId String
+  appellant   Identity         @relation(fields: [appellantId], references: [id])
+  explanation String
+  status      AppealState      @default(PENDING)
+  resolution  String?
+  resolvedAt  DateTime?
+  createdAt   DateTime         @default(now())
+
+  @@index([status, createdAt])
+}
+
+model AuthRateLimit {
+  id          String @id
+  key         String @unique
+  count       Int
+  lastRequest BigInt
+
+  @@index([lastRequest])
+}
+
+model ActionThrottle {
+  accountId   String
+  account     Account  @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  category    String
+  windowStart DateTime
+  count       Int
+
+  @@id([accountId, category])
+}
+
+model PostCommentLike {
+  createdAt DateTime? @default(now())
+  actorId String
+  commentId String
+  actor Identity @relation(fields: [actorId], references: [id], onDelete: Cascade)
+  comment PostComment @relation(fields: [commentId], references: [id], onDelete: Cascade)
+
+  @@id([actorId, commentId])
+  @@index([commentId])
+}
+
+model PaperCommentLike {
+  createdAt DateTime? @default(now())
+  actorId String
+  commentId String
+  actor Identity @relation(fields: [actorId], references: [id], onDelete: Cascade)
+  comment PaperComment @relation(fields: [commentId], references: [id], onDelete: Cascade)
+
+  @@id([actorId, commentId])
+  @@index([commentId])
+}

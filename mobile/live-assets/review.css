@@ -1,0 +1,21 @@
+.review main { max-width: 1296px; width: calc(100% - 48px); padding-block: 26px 48px; }
+.review h1 { font-size: clamp(26px, 3vw, 38px); letter-spacing: -.03em; }
+.review h2 { font-size: 21px; }
+.review p { margin-top: 6px; color: var(--muted); font-size: 14px; }
+.review nav { display: flex; gap: 8px 18px; margin-top: 12px; flex-wrap: wrap; }
+.review nav a, .more { display: inline-flex; align-items: center; min-height: 40px; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; font-size: 14px; }
+.review section { border-top: 1px solid var(--line); margin-top: 22px; padding-top: 15px; }
+.comparison { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; margin-top: 10px; }
+.comparison figure { min-width: 0; }
+.comparison figure img { border: 1px solid var(--line); border-radius: 6px; }
+.comparison figcaption { font-size: 14px; margin-bottom: 6px; }
+.mobile-shots { max-width: 1150px; }
+@media (max-width: 700px) { .review main { width: calc(100% - 32px); } .comparison { grid-template-columns: 1fr; gap: 14px; } }
+
+.grid-preview { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 320px); gap: 18px; margin-top: 12px; align-items: start; }
+.grid-preview img { border: 1px solid var(--line); border-radius: 6px; }
+.grid-preview figcaption { margin-bottom: 6px; }
+@media (max-width: 700px) { .grid-preview { grid-template-columns: 1fr; } }
+.profile-review { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; max-width: 795px; margin-top: 12px; }
+.profile-review img { border: 1px solid var(--line); border-radius: 7px; }
+.profile-review figcaption { margin-bottom: 6px; }

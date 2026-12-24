@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>注册 · 众音 Joincept</title>
+  <link rel="stylesheet" href="styles.css?v=real-name-gate">
+  <link rel="stylesheet" href="register-preview.css?v=real-name-gate">
+  <script src="register-preview.js?v=real-name-gate" defer></script>
+  <link rel="stylesheet" href="private-search.css">
+</head>
+<body data-card-grid>
+  <header class="top register-top">
+    <div class="top-inner">
+      <div class="wordmark">
+        <svg class="brand-mark" viewBox="0 0 36 36" aria-hidden="true">
+          <path d="M4 10c6 0 8 7 14 8 6 1 8-8 14-8M4 26c6 0 8-7 14-8 6-1 8 8 14 8" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/>
+          <circle cx="18" cy="18" r="3" fill="currentColor"/>
+        </svg>
+        <span><span class="brand-name" lang="zh-Hans">众音</span><small lang="en">Joincept</small></span>
+      </div>
+      <select class="language" id="register-language" data-label="language" aria-label="界面语言">
+        <option value="zh-Hans" lang="zh-Hans">简体中文</option>
+        <option value="zh-Hant" lang="zh-Hant">繁體中文</option>
+        <option value="en" lang="en">English</option>
+      </select>
+    </div>
+  </header>
+  <main class="register-main">
+    <span class="register-demo" data-text="demo">注册流程预览</span>
+    <section id="contact-step">
+      <h1 data-text="title" tabindex="-1">创建众音账号</h1>
+      <p class="register-lead" data-text="lead">选择一种方式验证联系方式。</p>
+      <p class="register-help register-resume" data-text="resumeHint" hidden>此演示账号需补充实名认证，核验通过后可继续使用原有身份。</p>
+      <div class="register-methods" role="group" data-label="methods" aria-label="注册方式">
+        <button type="button" data-method="phone" data-text="phone" aria-pressed="true">手机号</button>
+        <button type="button" data-method="email" data-text="email" aria-pressed="false">机构邮箱</button>
+      </div>
+      <form id="contact-form" novalidate autocomplete="off">
+        <div class="register-field-label">
+          <label for="register-contact" data-text="phone">手机号</label>
+          <button class="register-text" type="button" id="use-sample" data-text="sample">填入样例</button>
+        </div>
+        <div class="register-contact">
+          <select id="register-region" data-label="region" aria-label="手机区号">
+            <option value="86">+86</option>
+            <option value="852">+852</option>
+            <option value="853">+853</option>
+            <option value="886">+886</option>
+          </select>
+          <input id="register-contact" type="tel" inputmode="tel" maxlength="140" placeholder="输入手机号" aria-describedby="contact-help contact-error" required>
+        </div>
+        <p class="register-help" id="contact-help" data-text="phoneHelp">使用可以接收短信的手机号。</p>
+        <p class="register-error" id="contact-error" role="alert" hidden></p>
+        <button class="primary register-primary" type="submit" data-text="codeButton">获取演示验证码</button>
+      </form>
+      <p class="register-privacy" data-text="privacy">手机号和邮箱用于验证和找回账号，由平台私下处理。</p>
+    </section>
+    <section id="code-step" hidden>
+      <h1 data-text="codeTitle" tabindex="-1">验证联系方式</h1>
+      <p class="register-lead" data-text="codeHint">请输入演示验证码 123456。</p>
+      <form id="code-form" novalidate autocomplete="off">
+        <label for="register-code" data-text="codeLabel">验证码</label>
+        <input id="register-code" inputmode="numeric" maxlength="6" placeholder="123456" aria-describedby="code-error" required>
+        <p class="register-error" id="code-error" role="alert" hidden></p>
+        <button class="primary register-primary" type="submit" data-text="verify">确认验证码</button>
+        <button class="register-text register-secondary" type="button" id="edit-contact" data-text="edit">更换联系方式</button>
+      </form>
+    </section>
+    <section id="real-name-step" hidden>
+      <p class="register-progress" data-text="contactConfirmed">联系方式已验证</p>
+      <h1 data-text="identity" tabindex="-1">实名认证</h1>
+      <p class="register-lead" data-text="identityWhen">实名核验通过后，才能设置和使用社区身份与学术身份。</p>
+      <div class="register-next">
+        <h2 data-text="identityPrivate">核验资料由平台私下处理</h2>
+        <p data-text="identityIntro">社区身份仍使用昵称。两个公开身份的关联仅本人可见。</p>
+      </div>
+      <p class="register-help" data-text="identityDemo">本页仅模拟核验结果，请勿输入真实证件信息。</p>
+      <p class="register-error" id="verification-error" data-text="identityRejected" role="alert" hidden>核验未通过。请重新核验。</p>
+      <button class="primary register-primary" type="button" id="simulate-verified" data-text="simulatePass">模拟核验通过</button>
+      <button class="register-text register-secondary" type="button" id="simulate-rejected" data-text="simulateFailure">模拟核验失败</button>
+    </section>
+    <section id="community-step" hidden>
+      <p class="register-progress" data-text="communityProgress">身份设置 1 / 2</p>
+      <h1 data-text="communityTitle" tabindex="-1">设置社区身份</h1>
+      <p class="register-lead" data-text="communityLead">发帖和交流时，可以使用你选的社区昵称。</p>
+      <form class="register-profile-form" id="community-form" novalidate autocomplete="off">
+        <div class="register-field-label">
+          <label for="community-name" data-text="nickname">社区昵称</label>
+          <button class="register-text" type="button" data-profile-sample="community" data-text="sample">填入样例</button>
+        </div>
+        <input id="community-name" name="name" required maxlength="36" aria-describedby="community-error">
+        <p class="register-error" id="community-error" role="alert" hidden></p>
+        <button class="primary register-primary" type="submit" data-text="setupAcademic">继续设置学术身份</button>
+      </form>
+    </section>
+    <section id="academic-step" hidden>
+      <p class="register-progress" data-text="academicProgress">身份设置 2 / 2</p>
+      <h1 data-text="academicTitle" tabindex="-1">设置学术身份</h1>
+      <p class="register-lead" data-text="academicLead">这些资料用于你的独立学术主页。填写姓名后仍需单独核验。</p>
+      <form class="register-profile-form" id="academic-form" novalidate autocomplete="off">
+        <div class="register-field-label">
+          <label for="academic-name" data-text="legalName">姓名</label>
+          <button class="register-text" type="button" data-profile-sample="academic" data-text="sample">填入样例</button>
+        </div>
+        <input id="academic-name" name="name" required maxlength="36" aria-describedby="academic-error">
+        <div class="register-affiliation">
+          <label for="academic-affiliation" data-text="affiliation">所属机构（选填）</label>
+          <input id="academic-affiliation" name="affiliation" maxlength="100">
+          <label for="academic-position" data-text="position">职位（选填）</label>
+          <input id="academic-position" name="position" maxlength="60">
+        </div>
+        <p class="register-error" id="academic-error" role="alert" hidden></p>
+        <button class="primary register-primary" type="submit" data-text="finishProfiles">完成身份设置</button>
+        <button class="register-text register-secondary" type="button" id="edit-community" data-text="editCommunity">返回社区身份</button>
+      </form>
+    </section>
+    <section id="verified-step" hidden>
+      <h1 data-text="verified" tabindex="-1">两个身份已准备好</h1>
+      <p class="register-lead" data-text="readyLead">选择一个身份进入众音。只有你能在这里看到两者的对应关系。</p>
+      <div class="register-identities" role="group" data-label="chooseIdentity" aria-label="选择进入身份">
+        <button type="button" data-enter="community">
+          <span class="profile-identity" data-profile-identity="community" data-text="community">社区身份</span>
+          <strong id="ready-community-name"></strong>
+          <small><span data-text="number">众音号</span> <bdi id="ready-community-number"></bdi></small>
+          <span class="register-enter-action" data-text="enterCommunity">进入社区身份</span>
+        </button>
+        <button type="button" data-enter="academic">
+          <span class="profile-identity" data-profile-identity="academic" data-text="academic">学术身份</span>
+          <strong id="ready-academic-name"></strong>
+          <small><span data-text="number">众音号</span> <bdi id="ready-academic-number"></bdi></small>
+          <span class="register-enter-action" data-text="enterAcademic">进入学术身份</span>
+        </button>
+      </div>
+      <p class="register-error" id="finish-error" role="alert" hidden></p>
+      <p class="register-privacy" data-text="identityVerified">实名认证已通过（演示）。机构和论文作者资格单独核验。</p>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>期刊目录导入预览 · 众音 Joincept</title>
+  <link rel="stylesheet" href="styles.css?v=journal-catalog">
+  <style>
+    .catalog-import { width: min(100% - 36px, 720px); margin: 32px auto 64px; }
+    .catalog-import h1 { font-size: clamp(24px, 3vw, 32px); margin: 16px 0 8px; }
+    .catalog-import p { color: var(--body-copy); font-size: 14px; margin-block: 8px; }
+    .catalog-import form { display: grid; gap: 12px; margin-top: 22px; }
+    .catalog-import textarea { display: block; min-height: 180px; width: 100%; padding: 12px; border: 1px solid var(--line); border-radius: 8px; resize: vertical; }
+    .catalog-import label { font-weight: 650; }
+    .catalog-import .import-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 16px; }
+    .catalog-import button { min-height: 44px; border: 1px solid var(--line); border-radius: 8px; padding: 0 14px; }
+    .catalog-import button[type="submit"] { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .catalog-import a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+    .catalog-import #import-errors { color: #a52727; font-size: 14px; padding-inline-start: 24px; }
+    .catalog-import input[type="file"] { max-width: 100%; }
+  </style>
+  <script src="journal-editions.js?v=2" defer></script>
+  <script src="journal-catalog.js?v=3" defer></script>
+  <script src="journal-import-preview.js?v=2" defer></script>
+</head>
+<body>
+  <main class="catalog-import">
+    <a href="search.html?lang=zh-Hans&amp;type=papers&amp;library=papers">返回论文库</a>
+    <h1>期刊目录导入预览</h1>
+    <p>请使用演示数据。导入结果保存在当前浏览器标签页，可返回论文库查看。</p>
+    <form id="catalog-import-form">
+      <label for="catalog-file">选择 JSON 文件</label>
+      <input id="catalog-file" type="file" accept=".json,application/json">
+      <label for="catalog-data">或粘贴 JSON 目录</label>
+      <textarea id="catalog-data" aria-describedby="catalog-fields" required spellcheck="false"></textarea>
+      <p id="catalog-fields">每条记录需填写期刊（journal）、期号（issue）、题名（title）和按署名顺序排列的作者（authors）。卷号（volume）和四位年份（year）可选。另填 DOI（doi）或来源标识（sourceKey，格式为「来源:条目编号」）。</p>
+      <div class="import-actions">
+        <button type="button" id="catalog-example">填入示例</button>
+        <button type="submit">校验并导入</button>
+      </div>
+      <p id="import-result" role="status" aria-atomic="true"></p>
+      <ul id="import-errors" hidden></ul>
+    </form>
+  </main>
+</body>
+</html>

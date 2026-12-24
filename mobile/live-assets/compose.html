@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>发动态 · 众音 Joincept</title>
+  <link rel="stylesheet" href="styles.css?v=stable-preview-navigation">
+  <script src="translations.js?v=discovery-preview" defer></script>
+  <script src="prototype.js?v=discovery-preview" defer></script>
+</head>
+<body data-layout="board" data-page="compose">
+  <script src="preview-shell.js?v=1"></script>
+  <!-- mobile-app-header -->
+  <header class="composer-top">
+    <div>
+      <a class="icon-button composer-back" href="index.html" data-feed-link data-aria="backToFeed" aria-label="返回信息流"><span data-icon="chevron"></span></a>
+      <h1 data-i18n="compose">发动态</h1>
+      <span class="demo-label" data-i18n="demoShort">演示内容</span>
+    </div>
+  </header>
+  <main id="main" class="composer-layout" tabindex="-1">
+    <div id="compose-page"></div>
+    <aside class="composer-preview" aria-labelledby="compose-preview-title">
+      <h2 id="compose-preview-title" data-i18n="composePreview">帖子预览</h2>
+      <div id="compose-preview"></div>
+    </aside>
+  </main>
+  <p id="status" class="sr-only" role="status"></p>
+</body>
+</html>

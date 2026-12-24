@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>众音 Joincept · 首页构图设计稿</title>
+  <link rel="stylesheet" href="styles.css?v=feed-reading-position">
+  <script src="translations.js?v=discovery-preview" defer></script>
+  <script src="prototype.js?v=discovery-preview" defer></script>
+</head>
+<body data-layout="stream">
+  <script src="preview-shell.js?v=1"></script>
+  <a class="skip" href="#main" data-i18n="skip">跳到信息流</a>
+  <header class="top">
+    <div class="top-inner">
+      <a class="wordmark" href="index.html" data-aria="home" aria-label="众音首页" translate="no">
+        <svg class="brand-mark" viewBox="0 0 36 36" aria-hidden="true">
+          <path d="M4 10c6 0 8 7 14 8 6 1 8-8 14-8M4 26c6 0 8-7 14-8 6-1 8 8 14 8" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/>
+          <circle cx="18" cy="18" r="3" fill="currentColor"/>
+        </svg>
+        <span>众音<small>Joincept</small></span>
+      </a>
+      <nav class="global-nav" data-aria="nav" aria-label="站点导航">
+        <a href="#main" aria-current="page" data-i18n="discover"><span class="nav-initial-label" lang="zh-Hans">发现</span><span class="nav-initial-label" lang="zh-Hant">發現</span><span class="nav-initial-label" lang="en">Discover</span></a>
+        <a href="#related" data-paper-search data-i18n="papers"><span class="nav-initial-label" lang="zh-Hans">论文</span><span class="nav-initial-label" lang="zh-Hant">論文</span><span class="nav-initial-label" lang="en">Papers</span></a>
+        <button data-legacy-message-nav data-open="groups" data-i18n="groups">群组</button>
+        <button data-legacy-message-nav data-open="messages" data-i18n="messages">消息</button>
+        <a href="messages.html?layout=board-grid" data-inbox-link data-i18n="messages"><span class="nav-initial-label" lang="zh-Hans">消息</span><span class="nav-initial-label" lang="zh-Hant">訊息</span><span class="nav-initial-label" lang="en">Messages</span></a>
+        <a href="me.html?layout=board-grid" data-me-link data-i18n="me"><span class="nav-initial-label" lang="zh-Hans">我</span><span class="nav-initial-label" lang="zh-Hant">我</span><span class="nav-initial-label" lang="en">Me</span></a>
+      </nav>
+      <div class="tools">
+        <button class="desktop-compose" type="button" data-open="compose" data-aria="compose" aria-label="发动态"><span data-icon="plus"></span><span data-i18n="compose">发动态</span></button>
+        <button class="icon-button search-entry" data-open="search-dialog" data-legacy-home-search data-aria="search" aria-label="搜索"><span data-icon="search"></span></button>
+        <select id="language" class="language" aria-label="界面语言" data-aria="language">
+          <option value="zh-Hans" lang="zh-Hans">简体中文</option>
+          <option value="zh-Hant" lang="zh-Hant">繁體中文</option>
+          <option value="en" lang="en">English</option>
+        </select>
+        <details class="account">
+          <summary><span class="avatar avatar-field" aria-hidden="true">城</span><span class="active-identity">社区身份</span><span data-icon="chevron"></span></summary>
+          <div class="identity-menu">
+            <p data-i18n="onlyYou">仅自己可见</p>
+            <button data-identity="community" aria-pressed="true"><span class="avatar avatar-field" aria-hidden="true">城</span><span lang="zh-Hans">城市观测记</span><span class="choice" data-i18n="community">社区身份</span></button>
+            <button data-identity="academic" aria-pressed="false"><span class="avatar avatar-lin" aria-hidden="true">林</span><span lang="zh-Hans">林知遥</span><span class="choice" data-i18n="academic">学术身份</span></button>
+          </div>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div class="page-heading">
+      <div class="title-row"><h1 id="page-heading">同行动态</h1><a class="demo-label" href="review.html" data-i18n="demoShort">演示内容</a></div>
+      <form class="search-box home-search-form" data-search-form role="search" hidden>
+        <span data-icon="search"></span>
+        <label for="home-search-query" class="sr-only" data-i18n="searchLabel">搜索帖子、论文或用户</label>
+        <input id="home-search-query" aria-controls="desktop-search-panel" type="search" name="q" maxlength="128" autocomplete="off" enterkeyhint="search" placeholder="搜帖子、论文、用户或 DOI" data-placeholder="searchPlaceholder">
+        <button class="primary" type="submit" data-i18n="search">搜索</button>
+        <div id="desktop-search-panel" class="desktop-search-panel" role="region" data-aria="searchOptions" aria-label="搜索选项" hidden></div>
+      </form>
+      <button class="new-post" data-legacy-compose data-open="compose"><span data-icon="plus"></span><span data-i18n="compose">发动态</span></button>
+    </div>
+    <div class="filter-bar">
+      <nav class="feed-tabs" aria-label="信息流分类" data-aria="feed">
+        <button data-tab="recommended" aria-pressed="true" data-i18n="recommended">推荐</button>
+        <button data-tab="following" aria-pressed="false" data-i18n="following">关注</button>
+        <button data-tab="latest" aria-pressed="false" data-i18n="latest">最新</button>
+      </nav>
+      <a class="icon-button home-search-launch" href="search.html?lang=zh-Hans" data-mobile-search data-aria="searchLabel" aria-label="搜索帖子、论文或用户" hidden><span data-icon="search"></span></a>
+      <div id="inline-topics" class="inline-topics" data-aria="browseTopics" aria-label="按话题浏览"></div>
+      <div class="discipline-tray" hidden>
+        <nav id="disciplines" class="discipline-tabs" data-aria="browseDisciplines" aria-label="按学科筛选"></nav>
+        <button type="button" class="discipline-picker-trigger" data-open="discipline-picker" aria-haspopup="dialog">
+          <span data-i18n="moreDisciplines">更多学科</span><span data-icon="chevron"></span>
+        </button>
+      </div>
+    </div>
+    <p class="filter-status" hidden></p>
+    <div id="feed" class="feed"></div>
+  </main>
+
+  <div class="feed-utility" role="group" aria-label="首页快捷操作" data-aria="feedUtilities" hidden>
+    <button type="button" data-refresh-feed data-aria="refreshFeed" data-title="refreshFeed" aria-label="刷新推荐" title="刷新推荐"><span data-icon="refresh"></span></button>
+    <button type="button" data-back-top data-aria="backToTop" data-title="backToTop" aria-label="回到顶部" title="回到顶部" hidden><span data-icon="arrow"></span></button>
+  </div>
+
+  <nav class="bottom-nav" aria-label="移动端导航" data-aria="mobileNav">
+    <a href="#main" aria-current="page"><span data-icon="compass"></span><span data-i18n="discover"><span class="nav-initial-label" lang="zh-Hans">发现</span><span class="nav-initial-label" lang="zh-Hant">發現</span><span class="nav-initial-label" lang="en">Discover</span></span></a>
+    <a href="#related" data-paper-search><span data-icon="book"></span><span data-i18n="papers"><span class="nav-initial-label" lang="zh-Hans">论文</span><span class="nav-initial-label" lang="zh-Hant">論文</span><span class="nav-initial-label" lang="en">Papers</span></span></a>
+    <button class="mobile-compose" data-open="compose" data-aria="compose" aria-label="发动态"><span data-icon="plus"></span></button>
+    <button data-legacy-message-nav data-open="groups"><span data-icon="users"></span><span data-i18n="groups">群组</span></button>
+    <button data-legacy-message-nav data-open="messages"><span data-icon="bell"></span><span data-i18n="messages"><span class="nav-initial-label" lang="zh-Hans">消息</span><span class="nav-initial-label" lang="zh-Hant">訊息</span><span class="nav-initial-label" lang="en">Messages</span></span></button>
+    <a href="messages.html?layout=board-grid" data-inbox-link><span data-icon="bell"></span><span data-i18n="messages"><span class="nav-initial-label" lang="zh-Hans">消息</span><span class="nav-initial-label" lang="zh-Hant">訊息</span><span class="nav-initial-label" lang="en">Messages</span></span></a>
+    <a href="me.html?layout=board-grid" data-me-link><span data-icon="user"></span><span data-i18n="me"><span class="nav-initial-label" lang="zh-Hans">我</span><span class="nav-initial-label" lang="zh-Hant">我</span><span class="nav-initial-label" lang="en">Me</span></span></a>
+  </nav>
+
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <div class="dialog-head"><h2 id="dialog-title"></h2><button class="icon-button" data-aria="close" aria-label="关闭" type="button" data-close><span data-icon="x"></span></button></div>
+    <div id="dialog-content"></div>
+  </dialog>
+  <p id="status" class="sr-only" role="status"></p>
+</body>
+</html>

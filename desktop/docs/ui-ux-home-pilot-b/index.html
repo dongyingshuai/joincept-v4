@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>众音 · 首页试点 B 对照</title>
+<style>
+:root { background: #f5f7f4; color: #172c27; font: 16px/1.6 system-ui,"PingFang SC",sans-serif; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { width: min(100%, 1540px); margin: auto; padding: 24px clamp(14px,3vw,42px) 36px; }
+h1 { margin: 0; font-size: clamp(25px,4vw,37px); line-height: 1.24; }
+p { margin: 8px 0 0; color: #4e625b; }
+a { color: #14594d; }
+button { font: inherit; color: #14594d; border: 1px solid #73887e; border-radius: 7px; min-height: 44px; padding: 7px 13px; background: #fff; cursor: pointer; }
+button[aria-pressed="true"] { background: #14594d; border-color: #14594d; color: #fff; }
+:focus-visible { outline: 3px solid #14594d; outline-offset: 3px; }
+[hidden] { display: none !important; }
+nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 17px 0 20px; }
+.comparison { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(10px,2vw,24px); }
+.comparison[data-size="phone"] { width: min(100%,830px); }
+figure { margin: 0; min-width: 0; }
+figcaption { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 3px 12px; margin-bottom: 8px; font-weight: 700; }
+figcaption a { font-size: 13px; font-weight: 500; }
+figure img { display: block; width: 100%; height: auto; border: 1px solid #d8e2db; border-radius: 9px; }
+.measure { font-size: 14px; margin-top: 16px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>众音首页试点 B</h1>
+    <p>真实浏览器截图。两版使用相同的五条动态、附件、排序与登录身份。</p>
+  </header>
+  <nav aria-label="切换对照视口">
+    <button type="button" data-view="1440" aria-pressed="true">桌面 1440</button>
+    <button type="button" data-view="1024" aria-pressed="false">平板 1024</button>
+    <button type="button" data-view="768" aria-pressed="false">平板 768</button>
+    <button type="button" data-view="390" aria-pressed="false">手机 390</button>
+    <button type="button" data-view="320" aria-pressed="false">窄屏 320</button>
+  </nav>
+  <section class="comparison" aria-label="1440 像素改造前后" data-size="wide" data-width="1440"><figure><figcaption>改造前<a href="before-1440.webp">查看原尺寸</a></figcaption><a href="before-1440.webp"><img src="before-1440.webp" alt="1440 像素原有首页" width="1440" height="900" loading="lazy"></a></figure><figure><figcaption>改造后<a href="after-1440.webp">查看原尺寸</a></figcaption><a href="after-1440.webp"><img src="after-1440.webp" alt="1440 像素B 试点首页" width="1440" height="900" loading="lazy"></a></figure></section>
+  <section class="comparison" aria-label="1024 像素改造前后" data-size="wide" data-width="1024" hidden><figure><figcaption>改造前<a href="before-1024.webp">查看原尺寸</a></figcaption><a href="before-1024.webp"><img src="before-1024.webp" alt="1024 像素原有首页" width="1024" height="900" loading="lazy"></a></figure><figure><figcaption>改造后<a href="after-1024.webp">查看原尺寸</a></figcaption><a href="after-1024.webp"><img src="after-1024.webp" alt="1024 像素B 试点首页" width="1024" height="900" loading="lazy"></a></figure></section>
+  <section class="comparison" aria-label="768 像素改造前后" data-size="wide" data-width="768" hidden><figure><figcaption>改造前<a href="before-768.webp">查看原尺寸</a></figcaption><a href="before-768.webp"><img src="before-768.webp" alt="768 像素原有首页" width="768" height="1024" loading="lazy"></a></figure><figure><figcaption>改造后<a href="after-768.webp">查看原尺寸</a></figcaption><a href="after-768.webp"><img src="after-768.webp" alt="768 像素B 试点首页" width="768" height="1024" loading="lazy"></a></figure></section>
+  <section class="comparison" aria-label="390 像素改造前后" data-size="phone" data-width="390" hidden><figure><figcaption>改造前<a href="before-390.webp">查看原尺寸</a></figcaption><a href="before-390.webp"><img src="before-390.webp" alt="390 像素原有首页" width="390" height="844" loading="lazy"></a></figure><figure><figcaption>改造后<a href="after-390.webp">查看原尺寸</a></figcaption><a href="after-390.webp"><img src="after-390.webp" alt="390 像素B 试点首页" width="390" height="844" loading="lazy"></a></figure></section>
+  <section class="comparison" aria-label="320 像素改造前后" data-size="phone" data-width="320" hidden><figure><figcaption>改造前<a href="before-320.webp">查看原尺寸</a></figcaption><a href="before-320.webp"><img src="before-320.webp" alt="320 像素原有首页" width="320" height="640" loading="lazy"></a></figure><figure><figcaption>改造后<a href="after-320.webp">查看原尺寸</a></figcaption><a href="after-320.webp"><img src="after-320.webp" alt="320 像素B 试点首页" width="320" height="640" loading="lazy"></a></figure></section>
+</main>
+<script>
+const buttons = [...document.querySelectorAll("[data-view]")];
+const comparisons = [...document.querySelectorAll("[data-width]")];
+function show(width) {
+  for (const button of buttons) button.setAttribute("aria-pressed", String(button.dataset.view === width));
+  for (const comparison of comparisons) comparison.hidden = comparison.dataset.width !== width;
+}
+for (const button of buttons) button.addEventListener("click", () => {
+  show(button.dataset.view);
+  history.replaceState(null, "", "#" + button.dataset.view);
+});
+const hash = location.hash.slice(1);
+if (buttons.some((button) => button.dataset.view === hash)) show(hash);
+</script>
+</body>
+</html>

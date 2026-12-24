@@ -1,0 +1,7 @@
+ALTER TABLE "Identity" ADD COLUMN "followListsPrivate" BOOLEAN NOT NULL DEFAULT false;
+ALTER TABLE "GroupMembership"
+  ADD COLUMN "chatNickname" TEXT NOT NULL DEFAULT '',
+  ADD COLUMN "chatRemark" TEXT NOT NULL DEFAULT '',
+  ADD COLUMN "chatPinned" BOOLEAN NOT NULL DEFAULT false,
+  ADD COLUMN "chatMuted" BOOLEAN NOT NULL DEFAULT false,
+  ADD COLUMN "chatClearedAt" TIMESTAMP(3);
